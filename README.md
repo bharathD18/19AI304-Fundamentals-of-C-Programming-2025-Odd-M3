@@ -28,7 +28,38 @@ To formulate a C program to convert a decimal number into its binary equivalent 
 ### Step 8: 
    Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int num, rem, binary[32];
+    int i = 0, k;
+
+    printf("Enter a decimal number: ");
+    scanf("%d", &num);
+
+    if (num == 0) {
+        printf("Binary equivalent: 0\n");
+        return 0;
+    }
+
+    while (num > 0) {
+        rem = num % 2;
+        binary[i] = rem;
+        i++;
+        num = num / 2;
+    }
+
+    printf("Binary equivalent: ");
+    for (k = i - 1; k >= 0; k--) {
+        printf("%d", binary[k]);
+    }
+    printf("\n");
+
+    return 0;
+}
 # Output:
+<img width="696" height="160" alt="image" src="https://github.com/user-attachments/assets/6825e9f0-1c99-4ad6-9d05-21fabda9fac3" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -66,8 +97,74 @@ Thus, the program was implemented and executed successfully, and the required ou
 - Print the saddle point value and its position.
 ### Step 9: 
   Stop
-# Program:
+# Program:#include <stdio.h>
+
+int main() {
+    int i, j, k, m, min, max, found = 0;
+    int pos[2][2];
+
+    printf("Enter the order of the square matrix (m): ");
+    scanf("%d", &m);
+
+    int a[m][m];
+
+    printf("Enter the elements of the %dx%d matrix:\n", m, m);
+    for (i = 0; i < m; i++) {
+        for (j = 0; j < m; j++) {
+            scanf("%d", &a[i][j]);
+        }
+    }
+
+    printf("\nThe Matrix is:\n");
+    for (i = 0; i < m; i++) {
+        for (j = 0; j < m; j++) {
+            printf("%d\t", a[i][j]);
+        }
+        printf("\n");
+    }
+
+    for (i = 0; i < m; i++) {
+        min = a[i][0];
+        pos[0][0] = i;
+        pos[0][1] = 0;
+
+        for (k = 1; k < m; k++) {
+            if (a[i][k] < min) {
+                min = a[i][k];
+                pos[0][0] = i;
+                pos[0][1] = k;
+            }
+        }
+
+        j = pos[0][1];
+        max = a[0][j];
+        pos[1][0] = 0;
+        pos[1][1] = j;
+
+        for (k = 1; k < m; k++) {
+            if (a[k][j] > max) {
+                max = a[k][j];
+                pos[1][0] = k;
+                pos[1][1] = j;
+            }
+        }
+
+        if (min == max && pos[0][0] == pos[1][0] && pos[0][1] == pos[1][1]) {
+            printf("\nSaddle point = %d at position (%d, %d) [Row %d, Column %d]\n",
+                   min, pos[0][0], pos[0][1], pos[0][0] + 1, pos[0][1] + 1);
+            found = 1;
+        }
+    }
+
+    if (!found) {
+        printf("\nNo saddle point exists in the matrix.\n");
+    }
+
+    return 0;
+}
 # Output:
+<img width="1093" height="266" alt="image" src="https://github.com/user-attachments/assets/969f39e2-e767-4573-aec0-63a8390f5024" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -100,8 +197,32 @@ Thus, the program was implemented and executed successfully, and the required ou
   Print the reversed string.
 ### Step 10: 
   Stop
-# Program:
+# Program:#include <stdio.h>
+
+int main() {
+    char s[100], d[100];
+    int len = 0, i, j = 0;
+
+    printf("Enter a string: ");
+    scanf("%[^\n]s", s);
+
+    while (s[len] != '\0') {
+        len++;
+    }
+
+    for (i = len - 1; i >= 0; i--) {
+        d[j] = s[i];
+        j++;
+    }
+    d[j] = '\0';
+
+    printf("Reversed string: %s\n", d);
+
+    return 0;
+}
 # Output:
+<img width="762" height="142" alt="image" src="https://github.com/user-attachments/assets/6795b28e-26f7-4cd2-85cd-4132358511d3" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -134,8 +255,38 @@ Thus, the program was implemented and executed successfully, and the required ou
   Repeat Step 6 for all characters.
 ### Step 8:
   Stop
-# Program:
+# Program:#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char s[100];
+    int visited[256] = {0};
+    int i, j, n, count;
+
+    printf("Enter a string: ");
+    scanf("%[^\n]", s);
+
+    n = strlen(s);
+
+    printf("Character frequencies:\n");
+    for (i = 0; i < n; i++) {
+        if (visited[(unsigned char)s[i]] == 0) {
+            count = 0;
+            for (j = 0; j < n; j++) {
+                if (s[i] == s[j]) {
+                    count++;
+                }
+            }
+            printf("'%c' = %d\n", s[i], count);
+            visited[(unsigned char)s[i]] = 1;
+        }
+    }
+
+    return 0;
+}
 # Output:
+<img width="693" height="131" alt="image" src="https://github.com/user-attachments/assets/f37232ad-74f7-4c75-83ff-0e2a91fb812a" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -168,8 +319,60 @@ Thus, the program was implemented and executed successfully, and the required ou
   Print all words that are not marked as duplicates.
 ### Step 8: 
   Stop
-# Program:
+# Program:#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char str[200];
+    char words[50][50];
+    int i = 0, j = 0, k = 0, wordCount = 0;
+
+    printf("Enter a string: ");
+    scanf("%[^\n]s", str);
+
+    while (str[i] != '\0') {
+        if (str[i] == ' ') {
+            if (k > 0) {
+                words[j][k] = '\0';
+                j++;
+                k = 0;
+            }
+        } else {
+            words[j][k] = str[i];
+            k++;
+        }
+        i++;
+    }
+    if (k > 0) {
+        words[j][k] = '\0';
+        wordCount = j + 1;
+    } else {
+        wordCount = j;
+    }
+
+    for (i = 0; i < wordCount; i++) {
+        if (words[i][0] != '\0') {
+            for (j = i + 1; j < wordCount; j++) {
+                if (words[j][0] != '\0' && strcmp(words[i], words[j]) == 0) {
+                    words[j][0] = '\0';
+                }
+            }
+        }
+    }
+
+    printf("String after removing duplicate words: ");
+    for (i = 0; i < wordCount; i++) {
+        if (words[i][0] != '\0') {
+            printf("%s ", words[i]);
+        }
+    }
+    printf("\n");
+
+    return 0;
+}
 # Output:
+<img width="752" height="68" alt="image" src="https://github.com/user-attachments/assets/75b0276b-7af7-468e-8822-b13b8deb1a20" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
